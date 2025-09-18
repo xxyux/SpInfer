@@ -18,6 +18,8 @@ NVCC          := $(CUDA_PATH)/bin/nvcc -ccbin $(HOST_COMPILER)
 # internal flags
 NVCCFLAGS   := -m$(shell getconf LONG_BIT)
 CCFLAGS     :=
+NVCCFLAGS += -include $(PWD)/../csrc/compat_no_profiler.h
+CXXFLAGS  += -include $(PWD)/../csrc/compat_no_profiler.h
 LDFLAGS     :=
 
 ALL_CCFLAGS :=

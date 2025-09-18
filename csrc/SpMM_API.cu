@@ -69,6 +69,18 @@ cudaError_t SpMM_SplitK_API_bitmap_v3(cudaStream_t stream,
         SpMM_SplitK_OutputPTR = Reduction_Workspace;
     // Batched SpMM
     switch (N_Global) {
+        case 1:
+        SpMM_SplitK_Kernel_Ex_bitmap_v3<TilingConfigBitmapV3<2, 1, 1, 1>>(
+            stream, A, Compressed_A, TileOffsets, TileOffsets_Median, bitmap, max_nnz_intile, B, SpMM_SplitK_OutputPTR, M_Global, N_Global, K_Global, Split_K);
+        break;
+        case 2:
+        SpMM_SplitK_Kernel_Ex_bitmap_v3<TilingConfigBitmapV3<2, 1, 1, 1>>(
+            stream, A, Compressed_A, TileOffsets, TileOffsets_Median, bitmap, max_nnz_intile, B, SpMM_SplitK_OutputPTR, M_Global, N_Global, K_Global, Split_K);
+        break;
+        case 4:
+        SpMM_SplitK_Kernel_Ex_bitmap_v3<TilingConfigBitmapV3<2, 1, 1, 1>>(
+            stream, A, Compressed_A, TileOffsets, TileOffsets_Median, bitmap, max_nnz_intile, B, SpMM_SplitK_OutputPTR, M_Global, N_Global, K_Global, Split_K);
+        break;
         case 8:
             SpMM_SplitK_Kernel_Ex_bitmap_v3<TilingConfigBitmapV3<4, 1, 1, 1>>(
                 stream, A, Compressed_A, TileOffsets, TileOffsets_Median, bitmap, max_nnz_intile, B, SpMM_SplitK_OutputPTR, M_Global, N_Global, K_Global, Split_K);

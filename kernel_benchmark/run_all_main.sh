@@ -28,3 +28,5 @@ for ((i=0; i<${#M[@]}; i++)); do
         done
     done
 done
+
+# ./spmm_test 8192 29568 8 40 7 
