@@ -18,6 +18,8 @@ NVCC          := $(CUDA_PATH)/bin/nvcc -ccbin $(HOST_COMPILER)
 # internal flags
 NVCCFLAGS   := -m$(shell getconf LONG_BIT)
 CCFLAGS     :=
+NVCCFLAGS += -include $(PWD)/../csrc/compat_no_profiler.h
+CXXFLAGS  += -include $(PWD)/../csrc/compat_no_profiler.h
 LDFLAGS     :=
 
 ALL_CCFLAGS :=
@@ -49,7 +51,7 @@ endif
 ################################################################################
 
 # Gencode arguments
-SMS ?= 89
+SMS ?= 87
 # Generate SASS code for each SM architecture listed in $(SMS)
 $(foreach sm,$(SMS),$(eval GENCODE_FLAGS += -gencode arch=compute_$(sm),code=sm_$(sm)))
 
